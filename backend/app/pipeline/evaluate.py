@@ -30,8 +30,8 @@ def evaluate(model, X_test, y_test, version: str, n_train: int, extra: dict | No
         "n_test": int(len(y_test)),
         "metrics": result,
         "charts": {"scatter": scatter, "residuals": residuals},
-        **(extra or {}),  # e.g. route_stats for the public Market Snapshot page
+        **(extra or {}),  
     }
-    metrics_collection.insert_one(dict(doc))  # copy: insert_one adds _id to the dict it receives
+    metrics_collection.insert_one(dict(doc)) 
     log.info("Metrics: R2=%.4f MAE=%.0f RMSE=%.0f", result["r2"], result["mae"], result["rmse"])
     return doc
