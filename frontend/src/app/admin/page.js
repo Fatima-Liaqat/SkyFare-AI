@@ -1,4 +1,4 @@
-"use client"; // CSR, admin only
+"use client"; 
 import { useState } from "react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import Card from "@/components/Card";
