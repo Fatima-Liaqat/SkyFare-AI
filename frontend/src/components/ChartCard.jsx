@@ -2,7 +2,6 @@
 import { ResponsiveContainer } from "recharts";
 import Card from "@/components/Card";
 
-// Card with a fixed-height, responsive area for a Recharts chart
 export default function ChartCard({ title, note, children }) {
   return (
     <Card title={title}>
