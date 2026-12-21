@@ -2,7 +2,6 @@ import Card from "@/components/Card";
 
 export const metadata = { title: "Model documentation | SkyFare AI" };
 
-// SSG: public, rarely changing text -> static page
 export default function Docs() {
   const steps = [
     ["Gather", "Kaggle flight dataset, every row validated with Pydantic; invalid rows rejected."],
