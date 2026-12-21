@@ -1,4 +1,4 @@
-"use client"; // CSR: dynamic route /predictions/<id>, private data
+"use client"; 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -43,7 +43,7 @@ function Detail({ id }) {
 }
 
 export default function PredictionPage() {
-  const { id } = useParams(); // reads [id] from the URL
+  const { id } = useParams(); 
   return (
     <ProtectedRoute>
       <h1>Prediction details</h1>
