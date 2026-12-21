@@ -1,4 +1,3 @@
-"""Holds the trained model + transformers in memory (loaded once at startup)."""
 import json
 
 import joblib
@@ -9,7 +8,6 @@ state: dict = {}  # keys: model, preprocessor, meta
 
 
 def load_model() -> bool:
-    """Load artifacts from disk into global state. Returns False if not trained yet."""
     files = [MODEL_DIR / "model.joblib", MODEL_DIR / "preprocessor.joblib", MODEL_DIR / "meta.json"]
     if not all(f.exists() for f in files):
         state.clear()
