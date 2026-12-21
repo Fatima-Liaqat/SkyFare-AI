@@ -3,8 +3,6 @@ import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import useAuth from "@/hooks/useAuth";
 
-// Custom hook: GET a protected API path and track loading / error state.
-// Call reload() to fetch again. An expired token (401) logs the user out.
 export default function useFetch(path) {
   const { token, logout } = useAuth();
   const [data, setData] = useState(null);
