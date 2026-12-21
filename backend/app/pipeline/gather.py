@@ -19,7 +19,7 @@ class FlightRecord(BaseModel):
     stops: str
     arrival_time: str
     destination_city: str
-    travel_class: str = Field(alias="class")  # "class" is a Python keyword
+    travel_class: str = Field(alias="class")  
     duration: float = Field(gt=0)
     days_left: int = Field(ge=0)
     price: float = Field(gt=0)
@@ -43,7 +43,7 @@ def gather(csv_name: str = "Clean_Dataset.csv") -> pd.DataFrame:
 
     raw = pd.DataFrame(valid)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    out = RAW_DIR / f"flights_raw_{datetime.now():%Y%m%d_%H%M%S}.csv"  # new file = new version
+    out = RAW_DIR / f"flights_raw_{datetime.now():%Y%m%d_%H%M%S}.csv"  
     raw.to_csv(out, index=False)
     log.info("Saved raw data to %s", out)
     return raw
