@@ -1,4 +1,4 @@
-# SkyFare - Flight Price Prediction
+# [SkyFare - Flight Price Prediction] (https://sky-fare-ai-6hfp.vercel.app/)
 
 ## Overview
 SkyFare is a web application for estimating domestic flight ticket prices in India from itinerary details (airline, source and destination cities, departure and arrival time brackets, stops, cabin class, flight duration, and days left before departure).
