@@ -1,4 +1,4 @@
-"use client"; // CSR: per-user data and live inference states
+"use client"; 
 import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -86,7 +86,6 @@ function ResultCard({ result, onSaved }) {
   const [message, setMessage] = useState({ type: "", text: "" });
   const [saving, setSaving] = useState(false);
 
-  // when a new prediction arrives, suggest its price as the default target budget
   const [lastId, setLastId] = useState(null);
   if (result && result.id !== lastId) {
     setLastId(result.id);
