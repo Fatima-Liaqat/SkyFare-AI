@@ -1,6 +1,5 @@
 export const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
-// Small wrapper around fetch: adds the JWT, parses JSON and throws readable errors.
 export async function apiFetch(path, { method = "GET", body, form, token } = {}) {
   const headers = {};
   let payload;
