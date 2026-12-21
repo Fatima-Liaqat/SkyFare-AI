@@ -7,7 +7,6 @@ export const metadata = {
   description: "Predict flight ticket prices with machine learning",
 };
 
-// Server Component; only AuthProvider and Navbar are Client Components
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
