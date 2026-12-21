@@ -20,7 +20,6 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     nulls_before = int(df.isna().sum().sum())
     df = df.copy()
 
-    # 1. types
     for col in NUM_COLS:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
@@ -29,15 +28,12 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
         df[col] = df[col].fillna(df[col].median())
     df["days_left"] = df["days_left"].astype(int)
 
-    # normalise text
     for col in TEXT_COLS:
         df[col] = df[col].astype(str).str.strip().str.lower().str.replace(" ", "_")
 
-    # 3. duplicates
     dups = int(df.duplicated().sum())
     df = df.drop_duplicates()
 
-    # 4. outliers: price per class (business tickets are naturally pricier), duration overall
     n = len(df)
     df = df[df.groupby("travel_class")["price"].transform(_iqr_mask)]
     df = df[_iqr_mask(df["duration"])]
