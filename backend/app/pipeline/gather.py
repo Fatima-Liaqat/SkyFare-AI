@@ -1,8 +1,3 @@
-"""Stage 1 - DATA GATHERING.
-
-Reads the Kaggle CSV, validates every record with Pydantic (invalid rows are
-logged and rejected) and saves the accepted rows as a versioned raw file in data/raw/.
-"""
 import logging
 from datetime import datetime
 
@@ -15,7 +10,6 @@ log = logging.getLogger("pipeline.gather")
 
 
 class FlightRecord(BaseModel):
-    """Structure of one raw record."""
     model_config = ConfigDict(populate_by_name=True)
 
     airline: str
