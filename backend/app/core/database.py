@@ -1,4 +1,3 @@
-"""MongoDB connection and collections."""
 from pymongo import MongoClient
 
 from app.core.config import DB_NAME, MONGO_URI
