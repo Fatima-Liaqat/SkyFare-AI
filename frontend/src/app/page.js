@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-// SSG: static content, no data fetching -> built once at build time (fast + SEO)
 const FEATURES = [
   ["⚡", "Instant predictions", "Pick airline, route, class and days left, and get a price estimate in under a second."],
   ["📊", "Transparent metrics", "See R², MAE, RMSE and error charts for the live model. No black box."],
