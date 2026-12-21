@@ -5,7 +5,6 @@ import useAuth from "@/hooks/useAuth";
 import Loader from "@/components/Loader";
 import StateMessage from "@/components/StateMessage";
 
-// Wrap private pages: not logged in -> redirect to /login
 export default function ProtectedRoute({ children, adminOnly = false }) {
   const { token, user, loading } = useAuth();
   const router = useRouter();
