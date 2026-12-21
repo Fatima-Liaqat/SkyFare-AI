@@ -10,7 +10,6 @@ from app.core.database import users
 from app.core.errors import AppError
 from app.core.utils import to_oid, user_out
 
-# Reads "Authorization: Bearer <token>"; missing header -> automatic 401
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 AUTH_HEADER = {"WWW-Authenticate": "Bearer"}
 
