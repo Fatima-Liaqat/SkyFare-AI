@@ -1,4 +1,3 @@
-// Two-column layout shared by Login and Register
 export default function AuthLayout({ title, subtitle, children, footer }) {
   return (
     <div className="auth">
