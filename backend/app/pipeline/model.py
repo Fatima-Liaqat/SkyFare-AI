@@ -1,8 +1,3 @@
-"""Stage 4 - MODEL.
-
-Trains a Gradient Boosting regressor (fast, accurate, small file) and saves it.
-FastAPI loads this file once at startup (see app/ml.py).
-"""
 import logging
 
 import joblib
