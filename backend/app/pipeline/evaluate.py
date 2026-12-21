@@ -1,9 +1,3 @@
-"""Stage 5 - ACCURACY / PERFORMANCE METRICS (regression).
-
-Computes R2, MAE and RMSE on the held-out 20% test set, prepares the chart data
-(actual vs predicted, residuals) and stores everything in MongoDB with the model
-version and a timestamp. The React dashboard reads it through GET /metrics.
-"""
 import logging
 from datetime import datetime, timezone
 
@@ -23,7 +17,6 @@ def evaluate(model, X_test, y_test, version: str, n_train: int, extra: dict | No
         "rmse": float(np.sqrt(mean_squared_error(y_test, pred))),
     }
 
-    # 400 random test points are enough for the charts
     rng = np.random.default_rng(42)
     idx = rng.choice(len(y_test), size=min(400, len(y_test)), replace=False)
     scatter = [{"actual": float(y_test[i]), "predicted": float(pred[i])} for i in idx]
