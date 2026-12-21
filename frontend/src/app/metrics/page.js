@@ -1,4 +1,4 @@
-"use client"; // CSR: fetched after login with the JWT
+"use client"; 
 import {
   Bar, BarChart, CartesianGrid, LabelList, ReferenceLine, Scatter, ScatterChart, Tooltip, XAxis, YAxis,
 } from "recharts";
@@ -15,7 +15,6 @@ function MetricsView({ m }) {
   const { scatter, residuals } = m.charts;
   const maxPrice = Math.max(...scatter.map((p) => Math.max(p.actual, p.predicted)));
 
-  // one series, log scale: R² (as %) and the INR errors fit on the same axis
   const bars = [
     { name: "R² (%)", value: +(r2 * 100).toFixed(2) },
     { name: "MAE (INR)", value: +mae.toFixed(2) },
@@ -31,7 +30,6 @@ function MetricsView({ m }) {
         <div className="metric"><span>Test rows</span><strong>{inr(m.n_test)}</strong><small>{inr(m.n_train)} used for training</small></div>
       </div>
 
-      {/* row 1: two scatter charts side by side */}
       <div className="grid-2">
         <ChartCard title="1. Actual vs predicted prices" note={`Points close to the dashed diagonal mean accurate predictions (${scatter.length} test samples)`}>
           <ScatterChart margin={{ top: 10, right: 20, left: 10, bottom: 25 }}>
@@ -60,7 +58,6 @@ function MetricsView({ m }) {
         </ChartCard>
       </div>
 
-      {/* row 2: full-width bar chart */}
       <ChartCard title="3. Model metrics summary" note="Test evaluation metrics from MongoDB (log scale: R² in %, errors in INR)">
         <BarChart data={bars} margin={{ top: 25, right: 20, left: 10, bottom: 10 }}>
           <CartesianGrid strokeDasharray="3 3" />
