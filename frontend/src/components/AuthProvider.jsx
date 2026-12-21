@@ -4,13 +4,11 @@ import { apiFetch } from "@/lib/api";
 
 export const AuthContext = createContext(null);
 
-// Keeps the JWT + current user in state and in localStorage.
 export default function AuthProvider({ children }) {
   const [token, setToken] = useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // On page load: restore the saved token and check it is still valid
   useEffect(() => {
     const saved = localStorage.getItem("token");
     if (!saved) {
