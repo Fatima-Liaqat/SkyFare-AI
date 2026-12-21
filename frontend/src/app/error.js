@@ -1,6 +1,5 @@
-"use client"; // error.js must be a Client Component
+"use client"; 
 
-// Shown when a page crashes (special file from the Next.js lab)
 export default function Error({ error, reset }) {
   return (
     <div className="card narrow" style={{ textAlign: "center" }}>
