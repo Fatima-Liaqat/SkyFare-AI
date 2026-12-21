@@ -1,11 +1,9 @@
-"""Pydantic request/response models (input validation lives here)."""
 import re
 from datetime import datetime
 from typing import Literal, Optional
 
 from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
-# Allowed values (same as the cleaned dataset: lower-case text)
 CHOICES = {
     "airline": {"spicejet", "airasia", "vistara", "go_first", "indigo", "air_india"},
     "source_city": {"delhi", "mumbai", "bangalore", "kolkata", "hyderabad", "chennai"},
@@ -17,7 +15,7 @@ CHOICES = {
 }
 
 
-# ---------- Auth ----------
+# --------- Auth ----------
 class RegisterIn(BaseModel):
     email: EmailStr
     username: str = Field(min_length=3, max_length=30, pattern=r"^[A-Za-z0-9_]+$")
@@ -80,10 +78,10 @@ class PredictIn(BaseModel):
 class PredictOut(BaseModel):
     id: str
     predicted_price: float
-    price_range_low: float   # prediction - test MAE
-    price_range_high: float  # prediction + test MAE
+    price_range_low: float   
+    price_range_high: float  
     model_version: str
-    model_r2: float          # test R2 of the model, shown on the dashboard
+    model_r2: float          
 
 
 class PredictionOut(BaseModel):
