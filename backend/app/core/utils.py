@@ -1,4 +1,3 @@
-"""Small helpers to convert MongoDB documents into JSON-friendly dicts."""
 from bson import ObjectId
 
 from app.core.errors import AppError
