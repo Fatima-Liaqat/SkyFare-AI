@@ -1,4 +1,3 @@
-"""Password hashing, JWT creation and the auth dependencies (C1 - C4)."""
 from datetime import datetime, timedelta, timezone
 
 from jose import JWTError, jwt
@@ -20,7 +19,6 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")  # same as Lab
 
 
 def hash_password(password: str) -> str:
-    """bcrypt adds a random salt automatically."""
     return pwd_context.hash(password)
 
 
@@ -37,7 +35,6 @@ def create_access_token(user_id: str, role: str) -> str:
 
 
 def get_current_user(token: str = Depends(oauth2_scheme)) -> dict:
-    """Decode + verify the JWT, then load the user. Any problem -> 401."""
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         user = users.find_one({"_id": to_oid(payload["sub"])})
@@ -49,7 +46,6 @@ def get_current_user(token: str = Depends(oauth2_scheme)) -> dict:
 
 
 def require_admin(user: dict = Depends(get_current_user)) -> dict:
-    """Valid token but wrong role -> 403."""
     if user["role"] != "admin":
         raise AppError(403, "Admin access required")
     return user
