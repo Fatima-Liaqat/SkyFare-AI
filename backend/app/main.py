@@ -1,4 +1,3 @@
-"""FastAPI entry point. Run: uvicorn app.main:app --reload"""
 import logging
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -38,15 +37,18 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="SkyFare AI", lifespan=lifespan)
 
-# CORS: only the frontend origin is allowed
+origins = [
+    "http://localhost:3000",
+    "https://sky-fare-ai-6hfp.vercel.app",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[FRONTEND_ORIGIN],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 # ---------- custom exception handlers ----------
 @app.exception_handler(AppError)
