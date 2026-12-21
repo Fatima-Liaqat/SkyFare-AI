@@ -1,6 +1,5 @@
 import { pretty } from "@/lib/options";
 
-// Controlled input OR select (when `options` is given) with an error message
 export default function FormInput({ label, name, value, onChange, error, options, type = "text", ...rest }) {
   return (
     <div className="field">
