@@ -19,7 +19,6 @@ log = logging.getLogger("app")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Runs once at startup: indexes, first admin, and the ML model (NOT per request)
     users.create_index("email", unique=True)
     users.create_index("username", unique=True)
     if ADMIN_EMAIL and ADMIN_PASSWORD and not users.find_one({"email": ADMIN_EMAIL.lower()}):
