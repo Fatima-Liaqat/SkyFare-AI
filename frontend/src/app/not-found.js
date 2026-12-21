@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-// Shown for unknown URLs (special file from the Next.js lab)
 export default function NotFound() {
   return (
     <div className="card narrow" style={{ textAlign: "center" }}>
