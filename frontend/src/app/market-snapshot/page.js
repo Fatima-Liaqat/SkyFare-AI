@@ -2,10 +2,8 @@ import Card from "@/components/Card";
 import StateMessage from "@/components/StateMessage";
 import { API } from "@/lib/api";
 
-// ISR: static page that Next.js regenerates at most once per hour
 export const revalidate = 3600;
 
-// Server-side fetch: Node may resolve "localhost" to IPv6 (::1) while uvicorn listens on IPv4, so use 127.0.0.1
 const SERVER_API = API.replace("localhost", "127.0.0.1");
 
 async function getSnapshot() {
@@ -13,7 +11,7 @@ async function getSnapshot() {
     const res = await fetch(`${SERVER_API}/public/snapshot`, { next: { revalidate: 3600 } });
     return res.ok ? await res.json() : null;
   } catch {
-    return null; // backend offline at build time -> shown as unavailable, refreshed later
+    return null; 
   }
 }
 
