@@ -1,4 +1,3 @@
-// Allowed values for the prediction form (same as the dataset / backend validation)
 export const OPTIONS = {
   airline: ["spicejet", "airasia", "vistara", "go_first", "indigo", "air_india"],
   source_city: ["delhi", "mumbai", "bangalore", "kolkata", "hyderabad", "chennai"],
@@ -11,5 +10,4 @@ export const OPTIONS = {
 
 const SPECIAL = { zero: "Non-stop (0)", one: "1 stop", two_or_more: "2 or more stops" };
 
-// "air_india" -> "Air india"
 export const pretty = (v) => SPECIAL[v] || v.charAt(0).toUpperCase() + v.slice(1).replace(/_/g, " ");
