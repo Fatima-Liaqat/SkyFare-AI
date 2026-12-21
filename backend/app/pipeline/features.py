@@ -1,10 +1,3 @@
-"""Stage 3 - FEATURE ENGINEERING.
-
-Three transformations: One-Hot Encoding (cities, airline, ...), Ordinal Encoding
-(stops: zero < one < two_or_more) and Standard Scaling (duration, days_left).
-The 80/20 split happens first; transformers are fitted on TRAIN data only and saved
-with joblib so /predict applies the identical transformations.
-"""
 import logging
 
 import joblib
